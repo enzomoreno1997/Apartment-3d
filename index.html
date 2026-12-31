@@ -1,42 +1,400 @@
-<!doctype html><html lang="tl"><head><meta charset="utf-8"><title>Kuwarto 3D</title>
-<meta name="claude:search" content="A 3D view inside one rental room with a bed, cabinet, sofa, kitchen counter and bathroom. Drag to look around and tap buttons to change spots.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>:root{box-sizing:border-box;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}html,body{margin:0;height:100%;background:#222;font-family:sans-serif}body{display:flex;flex-direction:column}#v{flex:1;min-height:0;touch-action:none}#v canvas{display:block}nav{display:flex;gap:6px;padding:8px}button{flex:1;min-height:44px;border:0;border-radius:8px;background:#eee;color:#222;font-size:15px}</style></head>
-<body><div id="v"></div><nav></nav>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
-<script>
-const v=document.getElementById('v'),r=new THREE.WebGLRenderer({antialias:true});r.shadowMap.enabled=true;r.shadowMap.type=THREE.PCFSoftShadowMap;r.setPixelRatio(Math.min(devicePixelRatio,2));v.appendChild(r.domElement);
-const S=new THREE.Scene(),C=new THREE.PerspectiveCamera(78,1,.05,50);C.rotation.order='YXZ';
-function B(x,z,w,d,y,h,c){const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshStandardMaterial({color:c,roughness:.8}));m.position.set(x+w/2,y+h/2,z+d/2);m.castShadow=m.receiveShadow=true;S.add(m)}
-for(let i=0;i<12;i++)B(0,i*.236,5,.232,-.1,.1,i%2?0xb98a5e:0xc79a6c);
-const W=0xf2e9da;B(-.1,-.1,5.2,.1,0,2.7,W);B(-.1,2.83,5.2,.1,0,2.7,0xd9c3a5);B(5,0,.1,2.83,0,2.7,W);B(-.1,0,.1,2.83,0,2.7,W);
-const ce=new THREE.Mesh(new THREE.PlaneGeometry(5,2.83),new THREE.MeshStandardMaterial({color:0xffffff}));ce.rotation.x=Math.PI/2;ce.position.set(2.5,2.7,1.415);S.add(ce);
-B(0,1.75,.04,.9,0,2.1,0x6b4a32);B(.04,1.85,.05,.07,1,.07,0xd8c27a);
-B(0,.35,.03,1,1,1.1,0xffffff);B(.031,.4,.01,.9,1.05,1,0xa9d8f0);B(.042,.84,.01,.03,1.05,1,0xffffff);
-B(.15,.15,1.9,1.2,0,.3,0x8a623f);B(.18,.18,1.84,1.14,.3,.18,0xf5f2ec);B(.75,.16,1.3,1.18,.44,.07,0x6f9183);B(.25,.3,.4,.9,.48,.12,0xffffff);B(.08,.15,.07,1.2,0,.95,0x6e4c30);
-B(.95,2.33,.9,.48,0,2,0xa97c55);B(1.395,2.32,.01,.01,.1,1.8,0x5a3d27);B(1.3,2.3,.04,.03,1,.15,0xddd);B(1.45,2.3,.04,.03,1,.15,0xddd);
-const t=0xbfdbe4;B(3.6,0,.08,1.5,0,2.4,t);B(3.6,1.45,.15,.08,0,2.4,t);B(4.35,1.45,.65,.08,0,2.4,t);B(3.75,1.45,.6,.08,2.05,.35,t);
-B(4.5,.05,.4,.18,.35,.45,0xffffff);B(4.52,.23,.36,.42,0,.4,0xffffff);B(3.75,.05,.45,.35,.75,.14,0xffffff);B(3.78,.02,.4,.02,1.2,.55,0x9fc4d4);
-B(3.7,2.23,1.28,.57,0,.85,0x8d867d);B(3.68,2.2,1.32,.62,.85,.05,0x333333);B(3.82,2.32,.4,.35,.9,.02,0xc9d2d6);B(4,2.68,.04,.04,.9,.28,0xddd);
-for(const x of[4.45,4.75])B(x,2.4,.2,.2,.9,.025,0x111111);B(3.75,2.55,1.2,.28,1.6,.6,0xa97c55);
-B(1.9,2.28,1.5,.52,0,.4,0xb5654f);B(1.9,2.65,1.5,.17,.4,.42,0xa65843);for(const x of[1.9,3.25])B(x,2.28,.15,.52,.4,.2,0xa65843);
-B(2.25,1.6,.8,.42,.38,.05,0x8a623f);for(const x of[2.28,2.97])for(const z of[1.63,1.95])B(x,z,.04,.04,0,.38,0x333333);B(1.8,1.45,1.7,.75,0,.012,0xe3d3b5);
-B(2.3,.01,.95,.05,1.05,.55,0x111111);B(2.33,.06,.89,.006,1.08,.49,0x24384f);B(2.3,.01,.95,.35,.35,.25,0x8a623f);
-B(.01,.3,.22,.95,2.22,.3,0xffffff);B(.232,.35,.008,.85,2.25,.05,0x555555);
-B(4.4,1.56,.58,.56,0,1.5,0xc4c9cd);B(4.385,1.58,.015,.52,1.02,.02,0x555555);B(4.375,2.02,.025,.03,.55,.4,0x555555);
-B(4.6,1.57,.4,.55,1.62,.05,0xa97c55);B(4.64,1.6,.34,.48,1.67,.28,0x2b2b2b);B(4.63,1.65,.012,.28,1.71,.2,0x67757f);
-B(4.26,2.4,.15,.15,.9,.23,0xd9534f);
-B(3.69,.75,.1,.35,1.65,.5,0xffffff);
-B(.02,.3,.06,.14,.95,1.35,0xd9cbb0);B(.02,1.31,.06,.14,.95,1.35,0xd9cbb0);
-B(2.1,.6,.12,.12,0,.55,0x8a623f);B(2.07,.57,.18,.18,.55,.22,0xffe3a8);
-B(3.55,2.81,.02,.02,1.4,.01,0x555555);B(2.3,2.8,.7,.02,1.35,.5,0x6f9183);
-S.add(new THREE.HemisphereLight(0xffffff,0x8a7a66,.65));const L=new THREE.PointLight(0xfff0d8,.6,12);L.position.set(2.4,2.45,1.5);L.castShadow=true;L.shadow.bias=-.004;S.add(L);
-let yaw,pit;const spots={Pinto:[.25,2.45,4.0,.6],Higaan:[2.6,1.75,.6,.6],Kusina:[2.4,1,4.4,2.6],CR:[4.05,1.35,4.4,.2],TV:[2.7,2.2,2.75,0]};
-function go(k){const[x,z,tx,tz]=spots[k];C.position.set(x,1.6,z);yaw=Math.atan2(x-tx,z-tz);pit=-.28;draw()}
-function draw(){C.rotation.set(pit,yaw,0);r.render(S,C)}
-for(const k in spots){const b=document.createElement('button');b.textContent=k;b.onclick=()=>go(k);document.querySelector('nav').appendChild(b)}
-let p;v.onpointerdown=e=>{p=e;v.setPointerCapture(e.pointerId)};v.onpointerup=v.onpointercancel=()=>p=null;
-v.onpointermove=e=>{if(!p)return;yaw+=(e.clientX-p.clientX)*.005;pit=Math.max(-1,Math.min(.8,pit+(e.clientY-p.clientY)*.004));p=e;draw()};
-function size(){r.setSize(v.clientWidth,v.clientHeight);C.aspect=v.clientWidth/v.clientHeight;C.updateProjectionMatrix();if(yaw!==undefined)draw()}
-addEventListener('resize',size);size();go('Pinto');
-</script></body></html>
+<!doctype html>
+<html lang="tl">
+<head>
+  <meta charset="utf-8">
+  <title>Apartment 3D - Loob at Labas</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <style>
+    :root {
+      box-sizing: border-box;
+      padding: env(safe-area-inset-top, 0px) 0 env(safe-area-inset-bottom, 0px);
+    }
+    html, body {
+      margin: 0;
+      height: 100%;
+      background: #222;
+      font-family: sans-serif;
+      overflow: hidden;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+    }
+    #stage {
+      position: relative;
+      flex: 1;
+      min-height: 0;
+      touch-action: none;
+    }
+    #stage canvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+    #toggleView {
+      position: absolute;
+      top: calc(12px + env(safe-area-inset-top, 0px));
+      right: 12px;
+      z-index: 10;
+      border: 0;
+      border-radius: 999px;
+      padding: 10px 16px;
+      font-size: 14px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.92);
+      color: #1f2937;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.28);
+      cursor: pointer;
+    }
+    #toggleView:active {
+      transform: scale(0.96);
+    }
+    #infoBox {
+      background: #fff;
+      color: #222;
+      padding: 10px 14px;
+      font-size: 14px;
+      line-height: 1.5;
+      border-top: 1px solid #ddd;
+    }
+    nav {
+      display: flex;
+      gap: 6px;
+      padding: 8px;
+      background: rgba(0, 0, 0, 0.15);
+    }
+    nav button {
+      flex: 1;
+      min-height: 44px;
+      border: 0;
+      border-radius: 8px;
+      background: #eee;
+      color: #222;
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    body.mode-labas {
+      background: #cfe4f0;
+    }
+    body.mode-labas nav button {
+      background: #fff;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <button id="toggleView" type="button">Pumunta sa Labas</button>
+  </div>
+  <div id="infoBox" hidden>
+    <b>6 kuwartong paupahan · 2 palapag</b><br>
+    Lote: 7 × 8.5 m (59.5 sq.m. bawat palapag)<br>
+    Kuwarto: 5 × 2.83 m (14.2 sq.m.), tig-3 bawat palapag<br>
+    Hagdan: 1 m lapad, 16 baitang (mga 19 × 25 cm)<br>
+    Daanan: 1 m · Taas bawat palapag: 3 m<br>
+    May CR, lababo, higaan at sala bawat kuwarto<br>
+    <i>Konsepto lang, hindi pa pang-building permit.</i>
+  </div>
+  <nav id="navBar"></nav>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+  <script>
+    const stage = document.getElementById('stage');
+    const navBar = document.getElementById('navBar');
+    const infoBox = document.getElementById('infoBox');
+    const toggleBtn = document.getElementById('toggleView');
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.shadowMap.enabled = true;
+    renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+    stage.appendChild(renderer.domElement);
+
+    // ==========================================
+    // SCENE 1: KUWARTO 3D (LOOB)
+    // ==========================================
+    const sceneLoob = new THREE.Scene();
+    sceneLoob.background = new THREE.Color(0x222222);
+    const camLoob = new THREE.PerspectiveCamera(78, 1, 0.05, 50);
+    camLoob.rotation.order = 'YXZ';
+
+    function BLoob(x, z, w, d, y, h, c) {
+      const m = new THREE.Mesh(
+        new THREE.BoxGeometry(w, h, d),
+        new THREE.MeshStandardMaterial({ color: c, roughness: 0.8 })
+      );
+      m.position.set(x + w / 2, y + h / 2, z + d / 2);
+      m.castShadow = m.receiveShadow = true;
+      sceneLoob.add(m);
+    }
+
+    for (let i = 0; i < 12; i++) BLoob(0, i * 0.236, 5, 0.232, -0.1, 0.1, i % 2 ? 0xb98a5e : 0xc79a6c);
+    const W = 0xf2e9da;
+    BLoob(-0.1, -0.1, 5.2, 0.1, 0, 2.7, W);
+    BLoob(-0.1, 2.83, 5.2, 0.1, 0, 2.7, 0xd9c3a5);
+    BLoob(5, 0, 0.1, 2.83, 0, 2.7, W);
+    BLoob(-0.1, 0, 0.1, 2.83, 0, 2.7, W);
+    const ce = new THREE.Mesh(new THREE.PlaneGeometry(5, 2.83), new THREE.MeshStandardMaterial({ color: 0xffffff }));
+    ce.rotation.x = Math.PI / 2;
+    ce.position.set(2.5, 2.7, 1.415);
+    sceneLoob.add(ce);
+
+    // Pinto & Bintana
+    BLoob(0, 1.75, 0.04, 0.9, 0, 2.1, 0x6b4a32);
+    BLoob(0.04, 1.85, 0.05, 0.07, 1, 0.07, 0xd8c27a);
+    BLoob(0, 0.35, 0.03, 1, 1, 1.1, 0xffffff);
+    BLoob(0.031, 0.4, 0.01, 0.9, 1.05, 1, 0xa9d8f0);
+    BLoob(0.042, 0.84, 0.01, 0.03, 1.05, 1, 0xffffff);
+
+    // Higaan
+    BLoob(0.15, 0.15, 1.9, 1.2, 0, 0.3, 0x8a623f);
+    BLoob(0.18, 0.18, 1.84, 1.14, 0.3, 0.18, 0xf5f2ec);
+    BLoob(0.75, 0.16, 1.3, 1.18, 0.44, 0.07, 0x6f9183);
+    BLoob(0.25, 0.3, 0.4, 0.9, 0.48, 0.12, 0xffffff);
+    BLoob(0.08, 0.15, 0.07, 1.2, 0, 0.95, 0x6e4c30);
+
+    // Cabinet
+    BLoob(0.95, 2.33, 0.9, 0.48, 0, 2, 0xa97c55);
+    BLoob(1.395, 2.32, 0.01, 0.01, 0.1, 1.8, 0x5a3d27);
+    BLoob(1.3, 2.3, 0.04, 0.03, 1, 0.15, 0xdddddd);
+    BLoob(1.45, 2.3, 0.04, 0.03, 1, 0.15, 0xdddddd);
+
+    // CR
+    const t = 0xbfdbe4;
+    BLoob(3.6, 0, 0.08, 1.5, 0, 2.4, t);
+    BLoob(3.6, 1.45, 0.15, 0.08, 0, 2.4, t);
+    BLoob(4.35, 1.45, 0.65, 0.08, 0, 2.4, t);
+    BLoob(3.75, 1.45, 0.6, 0.08, 2.05, 0.35, t);
+    BLoob(4.5, 0.05, 0.4, 0.18, 0.35, 0.45, 0xffffff);
+    BLoob(4.52, 0.23, 0.36, 0.42, 0, 0.4, 0xffffff);
+    BLoob(3.75, 0.05, 0.45, 0.35, 0.75, 0.14, 0xffffff);
+    BLoob(3.78, 0.02, 0.4, 0.02, 1.2, 0.55, 0x9fc4d4);
+
+    // Kusina
+    BLoob(3.7, 2.23, 1.28, 0.57, 0, 0.85, 0x8d867d);
+    BLoob(3.68, 2.2, 1.32, 0.62, 0.85, 0.05, 0x333333);
+    BLoob(3.82, 2.32, 0.4, 0.35, 0.9, 0.02, 0xc9d2d6);
+    BLoob(4, 2.68, 0.04, 0.04, 0.9, 0.28, 0xdddddd);
+    for (const x of [4.45, 4.75]) BLoob(x, 2.4, 0.2, 0.2, 0.9, 0.025, 0x111111);
+    BLoob(3.75, 2.55, 1.2, 0.28, 1.6, 0.6, 0xa97c55);
+
+    // Sofa, lamesa, rug, TV, AC, Ref, microwave
+    BLoob(1.9, 2.28, 1.5, 0.52, 0, 0.4, 0xb5654f);
+    BLoob(1.9, 2.65, 1.5, 0.17, 0.4, 0.42, 0xa65843);
+    for (const x of [1.9, 3.25]) BLoob(x, 2.28, 0.15, 0.52, 0.4, 0.2, 0xa65843);
+    BLoob(2.25, 1.6, 0.8, 0.42, 0.38, 0.05, 0x8a623f);
+    for (const x of [2.28, 2.97]) for (const z of [1.63, 1.95]) BLoob(x, z, 0.04, 0.04, 0, 0.38, 0x333333);
+    BLoob(1.8, 1.45, 1.7, 0.75, 0, 0.012, 0xe3d3b5);
+    BLoob(2.3, 0.01, 0.95, 0.05, 1.05, 0.55, 0x111111);
+    BLoob(2.33, 0.06, 0.89, 0.006, 1.08, 0.49, 0x24384f);
+    BLoob(2.3, 0.01, 0.95, 0.35, 0.35, 0.25, 0x8a623f);
+    BLoob(0.01, 0.3, 0.22, 0.95, 2.22, 0.3, 0xffffff);
+    BLoob(0.232, 0.35, 0.008, 0.85, 2.25, 0.05, 0x555555);
+    BLoob(4.4, 1.56, 0.58, 0.56, 0, 1.5, 0xc4c9cd);
+    BLoob(4.385, 1.58, 0.015, 0.52, 1.02, 0.02, 0x555555);
+    BLoob(4.375, 2.02, 0.025, 0.03, 0.55, 0.4, 0x555555);
+    BLoob(4.6, 1.57, 0.4, 0.55, 1.62, 0.05, 0xa97c55);
+    BLoob(4.64, 1.6, 0.34, 0.48, 1.67, 0.28, 0x2b2b2b);
+    BLoob(4.63, 1.65, 0.012, 0.28, 1.71, 0.2, 0x67757f);
+    BLoob(4.26, 2.4, 0.15, 0.15, 0.9, 0.23, 0xd9534f);
+    BLoob(3.69, 0.75, 0.1, 0.35, 1.65, 0.5, 0xffffff);
+    BLoob(0.02, 0.3, 0.06, 0.14, 0.95, 1.35, 0xd9cbb0);
+    BLoob(0.02, 1.31, 0.06, 0.14, 0.95, 1.35, 0xd9cbb0);
+    BLoob(2.1, 0.6, 0.12, 0.12, 0, 0.55, 0x8a623f);
+    BLoob(2.07, 0.57, 0.18, 0.18, 0.55, 0.22, 0xffe3a8);
+    BLoob(3.55, 2.81, 0.02, 0.02, 1.4, 0.01, 0x555555);
+    BLoob(2.3, 2.8, 0.7, 0.02, 1.35, 0.5, 0x6f9183);
+
+    sceneLoob.add(new THREE.HemisphereLight(0xffffff, 0x8a7a66, 0.65));
+    const LLoob = new THREE.PointLight(0xfff0d8, 0.6, 12);
+    LLoob.position.set(2.4, 2.45, 1.5);
+    LLoob.castShadow = true;
+    LLoob.shadow.bias = -0.004;
+    sceneLoob.add(LLoob);
+
+    const spotsLoob = {
+      Pinto: [0.25, 2.45, 4.0, 0.6],
+      Higaan: [2.6, 1.75, 0.6, 0.6],
+      Kusina: [2.4, 1, 4.4, 2.6],
+      CR: [4.05, 1.35, 4.4, 0.2],
+      TV: [2.7, 2.2, 2.75, 0]
+    };
+    let yaw = 0, pit = -0.28;
+    function goLoob(k) {
+      const [x, z, tx, tz] = spotsLoob[k];
+      camLoob.position.set(x, 1.6, z);
+      yaw = Math.atan2(x - tx, z - tz);
+      pit = -0.28;
+      render();
+    }
+
+    // ==========================================
+    // SCENE 2: LABAS AT HAGDAN 3D
+    // ==========================================
+    const sceneLabas = new THREE.Scene();
+    sceneLabas.background = new THREE.Color(0xcfe4f0);
+    const camLabas = new THREE.PerspectiveCamera(45, 1, 0.1, 100);
+
+    function BLabas(x, y, z, w, h, d, c) {
+      const m = new THREE.Mesh(
+        new THREE.BoxGeometry(w, h, d),
+        new THREE.MeshStandardMaterial({ color: c, roughness: 0.85 })
+      );
+      m.position.set(x + w / 2, y + h / 2, z + d / 2);
+      m.castShadow = m.receiveShadow = true;
+      sceneLabas.add(m);
+    }
+
+    BLabas(-3, -0.2, -3, 13, 0.2, 15, 0xb9b2a6);
+    BLabas(2, 0, 0, 5, 6, 8.5, 0xead9bd);
+    BLabas(-0.2, 6, -0.2, 7.4, 0.25, 8.9, 0x9c4f3c);
+    BLabas(0.1, 6.25, 0.1, 6.8, 0.3, 8.3, 0x8a4232);
+    BLabas(1, 2.85, 0, 1.05, 0.15, 8.5, 0x8d877f);
+    BLabas(0, 2.85, 0, 1, 0.15, 3, 0x8d877f);
+    for (let i = 0; i < 16; i++) BLabas(0, 0, 7 - (i + 1) * 0.25, 1, (i + 1) * 0.1875, 0.25, 0xcbb89a);
+    for (let i = 0; i < 16; i += 2) BLabas(0.02, (i + 1) * 0.1875, 7 - (i + 0.6) * 0.25, 0.05, 0.95, 0.05, 0x2b2825);
+    for (let i = 0; i < 16; i++) BLabas(0.02, (i + 1) * 0.1875 + 0.9, 7 - (i + 1) * 0.25, 0.06, 0.06, 0.26, 0x2b2825);
+    for (let z = 0; z <= 3; z += 0.5) BLabas(0.02, 3, z, 0.05, 1, 0.05, 0x2b2825);
+    BLabas(0.02, 3.95, 0, 0.06, 0.06, 3, 0x2b2825);
+    for (let z = 3; z <= 8.45; z += 0.5) BLabas(1.02, 3, z, 0.05, 1, 0.05, 0x2b2825);
+    BLabas(1.02, 3.95, 3, 0.06, 0.06, 5.5, 0x2b2825);
+    BLabas(1, 3.95, 8.45, 1, 0.06, 0.05, 0x2b2825);
+    for (const z of [0.05, 4.2, 8.35]) BLabas(1, 0, z, 0.1, 6, 0.1, 0x5f6f68);
+    for (const y of [0, 3]) {
+      for (let i = 0; i < 3; i++) {
+        const z = i * 2.83;
+        BLabas(1.96, y, z + 1.75, 0.05, 2.1, 0.9, 0x6b4a32);
+        BLabas(1.93, y + 1, z + 2.5, 0.05, 0.07, 0.07, 0xd8c27a);
+        BLabas(1.97, y + 1, z + 0.4, 0.04, 1.1, 0.9, 0x8fc1da);
+      }
+      for (const x of [2.6, 4.9]) {
+        BLabas(x - 0.08, y + 0.92, 8.48, 1.66, 0.08, 0.14, 0x8a623f);
+        BLabas(x, y + 1, 8.48, 1.5, 1.3, 0.05, 0x8fc1da);
+        BLabas(x + 0.73, y + 1, 8.52, 0.04, 1.3, 0.03, 0xffffff);
+      }
+    }
+    BLabas(2, 2.9, 8.45, 5, 0.2, 0.15, 0x8d877f);
+    for (const x of [2.1, 6.4]) {
+      BLabas(x, 0, 8.8, 0.45, 0.35, 0.45, 0xa8664a);
+      BLabas(x + 0.05, 0.35, 8.85, 0.35, 0.5, 0.35, 0x6f9460);
+    }
+
+    sceneLabas.add(new THREE.HemisphereLight(0xffffff, 0x8a7a66, 0.75));
+    const LLabas = new THREE.DirectionalLight(0xfff2dd, 0.6);
+    LLabas.position.set(-8, 14, 12);
+    LLabas.castShadow = true;
+    Object.assign(LLabas.shadow.camera, { left: -12, right: 12, top: 12, bottom: -12 });
+    LLabas.shadow.bias = -0.001;
+    LLabas.shadow.mapSize.set(1024, 1024);
+    sceneLabas.add(LLabas);
+
+    const viewsLabas = {
+      Kanto: [-0.75, 0.3, 21],
+      Harap: [0, 0.1, 19],
+      Hagdan: [-1.45, 0.35, 15]
+    };
+    let ang = -0.75, elev = 0.3, dist = 21;
+    function goLabas(k) {
+      [ang, elev, dist] = viewsLabas[k];
+      if (camLabas.aspect < 0.8) dist *= 1.4;
+      render();
+    }
+
+    // ==========================================
+    // SHARED CONTROLS & MODE SWITCHER
+    // ==========================================
+    let mode = 'loob';
+
+    function render() {
+      if (mode === 'loob') {
+        camLoob.rotation.set(pit, yaw, 0);
+        renderer.render(sceneLoob, camLoob);
+      } else {
+        camLabas.position.set(
+          3.5 + dist * Math.cos(elev) * Math.sin(ang),
+          2.6 + dist * Math.sin(elev),
+          4.25 + dist * Math.cos(elev) * Math.cos(ang)
+        );
+        camLabas.lookAt(3.5, 2.6, 4.25);
+        renderer.render(sceneLabas, camLabas);
+      }
+    }
+
+    function buildNav() {
+      navBar.innerHTML = '';
+      if (mode === 'loob') {
+        infoBox.hidden = true;
+        toggleBtn.textContent = 'Pumunta sa Labas';
+        document.body.classList.remove('mode-labas');
+        for (const k in spotsLoob) {
+          const b = document.createElement('button');
+          b.textContent = k;
+          b.onclick = () => goLoob(k);
+          navBar.appendChild(b);
+        }
+      } else {
+        toggleBtn.textContent = 'Pumasok sa Loob';
+        document.body.classList.add('mode-labas');
+        for (const k in viewsLabas) {
+          const b = document.createElement('button');
+          b.textContent = k;
+          b.onclick = () => goLabas(k);
+          navBar.appendChild(b);
+        }
+        const infoBtn = document.createElement('button');
+        infoBtn.textContent = 'Info';
+        infoBtn.onclick = () => {
+          infoBox.hidden = !infoBox.hidden;
+          resize();
+        };
+        navBar.appendChild(infoBtn);
+      }
+      resize();
+    }
+
+    toggleBtn.onclick = () => {
+      mode = mode === 'loob' ? 'labas' : 'loob';
+      buildNav();
+      if (mode === 'loob') goLoob('Pinto');
+      else goLabas('Kanto');
+    };
+
+    let lastPtr = null;
+    stage.onpointerdown = (e) => {
+      if (e.target === toggleBtn) return;
+      lastPtr = e;
+      stage.setPointerCapture(e.pointerId);
+    };
+    stage.onpointerup = stage.onpointercancel = () => { lastPtr = null; };
+    stage.onpointermove = (e) => {
+      if (!lastPtr) return;
+      const dx = e.clientX - lastPtr.clientX;
+      const dy = e.clientY - lastPtr.clientY;
+      if (mode === 'loob') {
+        yaw += dx * 0.005;
+        pit = Math.max(-1, Math.min(0.8, pit + dy * 0.004));
+      } else {
+        ang -= dx * 0.008;
+        elev = Math.max(0.03, Math.min(1.3, elev + dy * 0.006));
+      }
+      lastPtr = e;
+      render();
+    };
+
+    function resize() {
+      const w = stage.clientWidth;
+      const h = stage.clientHeight || 1;
+      renderer.setSize(w, h);
+      camLoob.aspect = w / h;
+      camLoob.updateProjectionMatrix();
+      camLabas.aspect = w / h;
+      camLabas.updateProjectionMatrix();
+      render();
+    }
+
+    addEventListener('resize', resize);
+    buildNav();
+    goLoob('Pinto');
+  </script>
+</body>
+</html>
